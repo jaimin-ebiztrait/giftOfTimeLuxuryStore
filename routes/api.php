@@ -5,6 +5,8 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ApiController;
 use App\Http\Controllers\UserRatingController;
 use App\Http\Controllers\UserLoginController;
+use App\Http\Controllers\WebhookController;
+
 
 /*
 |--------------------------------------------------------------------------
@@ -24,6 +26,8 @@ use App\Http\Controllers\UserLoginController;
 
 
 
+Route::post('/webhook/product-create', [WebhookController::class, 'handleProductCreate']);
+Route::post('/shopify/webhook/product/update', [WebhookController::class, 'handleProductUpdate']);
 
 Route::get('/product-types', [ApiController::class, 'getUniqueProductTypes']);
 Route::get('/product-widths', [ApiController::class, 'getWidths']);

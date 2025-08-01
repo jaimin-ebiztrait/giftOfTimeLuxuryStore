@@ -23,6 +23,7 @@ use App\Http\Controllers\FrontendController;
 
 // Route::get('/', [AdminController::class, 'login']);
 
+Route::post('/webhook/product-create', [WebhookController::class, 'handleProductCreate']);
 
 Route::get('/', [FrontendController::class, 'privacyPolicy'])->name('home');
 // Route::get('/{slug}', [FrontendController::class, 'show'])->name('pages.show'); // Dynamic page route
